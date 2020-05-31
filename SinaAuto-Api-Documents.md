@@ -56,6 +56,7 @@ Parameters:
   - task: string 
   - model_file_bytes: file
   - model_class: string
+  - checkpoint_id:string
   - docker_image=none
   - dependencies={}
   - access_right=ModelAccessRight.PRIVATE
