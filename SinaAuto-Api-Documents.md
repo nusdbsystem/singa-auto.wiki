@@ -530,7 +530,7 @@ Responses:
 Paramters:
 - File:
   - 'img': bytes
-Responses:
+- Responses:
 ```js
 {
   explanation: {
