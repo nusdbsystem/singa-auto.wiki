@@ -521,11 +521,11 @@ Responses:
 ### Prediction Service APIs Examples
 #### PandaVgg model
 ```py
-   predictor_host = "ncrs.d2.comp.nus.edu.sg:3005/PyPandaVgg_xray_10epoch"
-   query_path = "./IM-0164-0001.jpeg"
-   files = {'img': open(query_path, 'rb')}
-   res = requests.post('http://{}'.format(predictor_host), files=files)
-   print(res.text)
+        predictor_host = "ncrs.d2.comp.nus.edu.sg:3005/PyPandaVgg_xray_10epoch"
+        query_path = "./IM-0164-0001.jpeg"
+        files = {'img': open(query_path, 'rb')}
+        res = requests.post('http://{}'.format(predictor_host), files=files)
+        print(res.text)
 ```
 Paramters:
 - File:
