@@ -497,14 +497,38 @@ Responses:
 - 'app_version': train_job.app_version
 
 ### Proposed New APIs
-#### POST ``/predict``
+#### POST ``/inference_jobs/checkpoint``
 
-``stop_inference_job``
+``create_inference_job_by_checkpoint``
 
-Parameters:
+Paramters:
+- Auth:
+  - user_id
 - File:
-  - 'img': string
+- Form:
+  - model_name
+  - budget
+- InPath:
 
+Responses:
+- 'id': inference_job.id,
+- 'train_job_id': train_job.id,
+- 'app': train_job.app,
+- 'app_version': train_job.app_version,
+- 'predictor_host': predictor_service.host
+
+### Prediction Service APIs Examples
+#### PandaVgg model
+```py
+   predictor_host = "ncrs.d2.comp.nus.edu.sg:3005/PyPandaVgg_xray_10epoch"
+   query_path = "./IM-0164-0001.jpeg"
+   files = {'img': open(query_path, 'rb')}
+   res = requests.post('http://{}'.format(predictor_host), files=files)
+   print(res.text)
+```
+Paramters:
+- File:
+  - 'img': bytes
 Responses:
 ```js
 {
@@ -527,4 +551,26 @@ Responses:
   ]
 }
 ```
+
+#### QA model
+```py
+        predictor_host = "ncrs.d2.comp.nus.edu.sg:3005/questionAnswer"
+        data = {
+            "Task1":
+                {'area': 'What is known about transmission, incubation, and environmental stability?',
+                 'questions': ['What is the range of the incubation period in humans?',
+                               ]
+                 },
+        }
+        data = json.dumps(data)
+        res = requests.post('http://{}'.format(predictor_host), data=data)
+        print(res.text)
+```
+
+Responses:
+```
+  html string
+```
+
+        
         
