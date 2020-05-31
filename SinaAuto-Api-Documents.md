@@ -555,6 +555,23 @@ Responses:
 
 #### QA model
 ```py
+        # 1. create model
+        client.create_model( 
+               name='questionAnswer',
+               task='question_answer',   
+               model_file_path='./Question_Answering.py',
+               model_class='QuestionAnswering',
+               model_preload_file_path="./covid19data.zip",
+               dependencies={"torch": "1.0.1", "torchvision": "0.2.2",
+                             "semanticscholar": "0.1.4",
+                             "sentence_transformers": "0.2.6.1",
+                             "tqdm": "4.27"}
+               )
+
+        # 2. create inference service
+        print(client.create_inference_job_by_checkpoint(model_name='questionAnswer'))
+
+        # 3. do prediction
         predictor_host = "ncrs.d2.comp.nus.edu.sg:3005/questionAnswer"
         data = {
             "Task1":
