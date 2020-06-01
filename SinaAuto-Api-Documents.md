@@ -590,5 +590,45 @@ Responses:
   html string
 ```
 
-        
+#### Food Detection Models
+```py
+        # 1. create model, zip file should includes yolov3-food.cfg, yolov3-food_final.weights, food.names, xception weight,food101.npy, refer to the code for details
+        client.create_model( 
+               name='food101_v3',
+               task='image_detection',   
+               model_file_path='./food101.py',
+               model_class='FoodDetection101',
+               model_preload_file_path="./food101.zip",
+               dependencies={"keras": "2.2.4", "tensorflow": "1.12.0"}
+               )
+
+        # 2. create inference service
+        print(client.create_inference_job_by_checkpoint(model_name='food101_v3'))
+
+        # 3. do prediction
+        predictor_host = "ncrs.d2.comp.nus.edu.sg:3005/food101_v3"
+        query_path = "/examples/data/object_detection/000002.jpg"
+        files = {'img': open(query_path, 'rb')}
+        res = requests.post('http://{}'.format(predictor_host), files=files)
+        print(res.text)
+```
+
+Responses:
+```
+  # return a json string
+   [
+     {
+      predictions: [
+          {
+        detection_box: [float],
+        label: string,
+        label_id: string,
+        probability: float
+         }],
+      status: string
+      }
+    ]
+
+```
+  
         
