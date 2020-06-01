@@ -613,8 +613,8 @@ Responses:
         print(res.text)
 ```
 
-Responses: return a json string
-```
+- Responses: return a json string
+```js
 [
      {
       predictions: [
@@ -626,8 +626,8 @@ Responses: return a json string
          }],
       status: string
       }
-    ]
-```
+]
+```js
 example: '[{"predictions":[{"detection_box":[0.46903259085810833,0.11065910062142081,0.9265644759812615,0.7505181238737905],"label":"omelette","label_id":"67","probability":0.9999932646751404}],"status":"ok"}]'
   
         
