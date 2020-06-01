@@ -619,10 +619,10 @@ Responses:
      {
       predictions: [
           {
-        detection_box: [float],
-        label: string,
-        label_id: string,
-        probability: float
+           detection_box: [float],
+           label: string,
+           label_id: string,
+           probability: float
          }],
       status: string
       }
