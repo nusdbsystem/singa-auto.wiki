@@ -41,6 +41,13 @@ If u return a list in models' predict method, the result will be directly return
         }
       );
 ```
+
+```sh
+curl -i http://ncrs.d2.comp.nus.edu.sg:3005/food231_v10 \
+  -X POST \
+  -F img=@'./examples/data/object_detection/000002.jpg'
+
+```
 ## 2. if upload data not files, using application/json: _**make sure provide a header**_ here, examples code:
 
 ```js
