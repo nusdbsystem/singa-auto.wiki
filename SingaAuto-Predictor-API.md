@@ -1,4 +1,16 @@
 ### Prediction Service APIs 
+
+# Instruction of Predict method in model (Important!):
+### For images
+In singa-auto, no matter upload one image or many images with mutipart/form-data, the predict methods will always get a list of PIL images, so the model' predict must handle [PIL.images], 
+### For no-images apps
+Singa-auto can't detect if it's one example or many examples, so singa-auto will wrapper the input json data with a list. the model's predict must handle List[Any], here Any is the "whole thing" u uploaded, 
+### How to return results in predict
+In order to avoid some error, please return a list, the length of the list should be the same as the query (list[Any])
+If u return a list in models' predict method, the result will be directly return to the user as a response. singa-auto will not do anything.
+
+
+
 # Request Format
 ## 1. if upload files like images, using multipart/form-data: examples code:
 ```js
@@ -29,9 +41,16 @@
         }
       );
 ```
+## 2. if upload data not files, using application/json: _**make sure provide a header**_ here, examples code:
 
-
-
+```js
+var req = new XMLHttpRequest();
+req.open("POST", "http://ncrs.d2.comp.nus.edu.sg:3005/BigramHmm");
+**req.setRequestHeader('Content-Type', 'application/json')**
+var f = ['Ms.', 'Haag', 'plays', 'Elianti', '18', '.']
+data = JSON.stringify(f)
+req.send(data);
+```
 
 
 
