@@ -55,7 +55,7 @@ req.send(data);
 
 
 
-
+# Some examples
 
 #### PandaVgg model
 ```py
@@ -118,8 +118,7 @@ Paramters:
                                ]
                  },
         }
-        data = json.dumps(data)
-        res = requests.post('http://{}'.format(predictor_host), data=data)
+        res = requests.post('http://{}'.format(predictor_host), json=data)
         print(res.text)
 ```
 
