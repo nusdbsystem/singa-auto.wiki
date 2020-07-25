@@ -46,7 +46,7 @@ If u return a list in models' predict method, the result will be directly return
 ```js
 var req = new XMLHttpRequest();
 req.open("POST", "http://ncrs.d2.comp.nus.edu.sg:3005/BigramHmm");
-**req.setRequestHeader('Content-Type', 'application/json')**
+req.setRequestHeader('Content-Type', 'application/json')
 var f = ['Ms.', 'Haag', 'plays', 'Elianti', '18', '.']
 data = JSON.stringify(f)
 req.send(data);
