@@ -41,7 +41,7 @@ If u return a list in models' predict method, the result will be directly return
         }
       );
 ```
-
+curl
 ```sh
 curl -i http://ncrs.d2.comp.nus.edu.sg:3005/food231_v10 \
   -X POST \
@@ -58,7 +58,14 @@ var f = ['Ms.', 'Haag', 'plays', 'Elianti', '18', '.']
 data = JSON.stringify(f)
 req.send(data);
 ```
+curl
+```sh
+curl -i http://ncrs.d2.comp.nus.edu.sg:3005/BigramHmm  \
+     -H "Content-type: application/json" \
+     -X POST \
+     -d '["Ms.", "Haag", "plays", "Elianti", "18", "."]'
 
+```
 
 
 
